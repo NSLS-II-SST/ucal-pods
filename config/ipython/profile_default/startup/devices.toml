@@ -1,7 +1,7 @@
-[fasstcat]
-_target = "sst_fasstcat.fasstcat.Fasstcat"
-prefix = "XF:07ID1-ES{Fasstcat:"
-name = "fasstcat"
+#[fasstcat]
+#_target = "sst_fasstcat.fasstcat.Fasstcat"
+#prefix = "XF:07ID1-ES{Fasstcat:"
+#name = "fasstcat"
 
 [rbdTest]
 _target = "sst_base.rbd9103.RBDFactory"
