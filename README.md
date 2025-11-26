@@ -1,4 +1,4 @@
-# ${BEAMLINE_NAME}-pods
+# ucal-pods
 
 This repository contains the beamline-specific configuration and services for the ${BEAMLINE_NAME} beamline.
 It is designed to work with the nbs-pods framework.
@@ -6,7 +6,7 @@ It is designed to work with the nbs-pods framework.
 ## Prerequisites
 
 - [Pixi](https://pixi.sh) installed
-- nbs-pods repository cloned in the same parent directory as this repository
+- podman installed
 
 ## Setup
 
@@ -18,11 +18,9 @@ pixi install
 ## Directory Structure
 
 - `compose/`: Contains beamline-specific services and overrides
-  - `beamline/`: Beamline-specific services (auto-discovered)
-  - `override/`: Customizations of nbs-pods services
 - `config/`: Contains beamline-specific configuration
-- `scripts/`: Contains deployment and utility scripts
-  - `deploy.py`: Main deployment script (calls nbs-pods CLI)
+  - `ipython/`: Contains beamline device and GUI configuration files
+- `deploy.py`: Main deployment script (calls nbs-pods CLI)
 
 ## Service Management
 
@@ -32,9 +30,8 @@ Beamline-specific services should be placed in `compose/beamline/` or directly i
 For example, if your beamline has a custom detector service, create:
 ```
 compose/
-└── beamline/
-    └── custom-detector/
-        └── docker-compose.yml
+└── custom-detector/
+    └── docker-compose.yml
 ```
 
 The service will be automatically discovered and available for deployment.
@@ -61,11 +58,10 @@ For example, to override a base service from nbs-pods:
 
 ```
 compose/
-└── override/
-    └── bsui/
-        ├── docker-compose.yml          # Base configuration
-        ├── docker-compose.override.yml # Always applied
-        └── docker-compose.development.yml # Applied with --dev flag
+└── bsui/
+    ├── docker-compose.yml          # Base configuration
+    ├── docker-compose.override.yml # Always applied
+    └── docker-compose.development.yml # Applied with --dev flag
 ```
 
 ## Usage
@@ -76,28 +72,27 @@ pixi run start                      # Normal mode
 pixi run start --dev service1       # Development mode for service1
 ```
 
-Or use the nbs-pods CLI directly:
+Or use the ucal-pods CLI directly:
 ```bash
-pixi run nbs-pods start             # Start all services
-pixi run nbs-pods start service1 service2
-pixi run nbs-pods start service1 --dev service2  # service2 in dev mode
+pixi run ucal-pods start             # Start all services
+pixi run ucal-pods start service1 service2
+pixi run ucal-pods start service1 --dev service2  # service2 in dev mode
 ```
 
 To stop all services:
 ```bash
 pixi run stop
 # or
-pixi run nbs-pods stop
+pixi run ucal-pods stop
 ```
 
 To list available services:
 ```bash
-pixi run nbs-pods list
+pixi run ucal-pods list
 ```
 
 ## Configuration
 
 1. Edit `config/ipython/profile_default/startup/beamline.toml` to configure beamline settings
 2. Edit `config/ipython/profile_default/startup/devices.toml` to configure devices
-3. Add beamline-specific services in `compose/beamline/` (services are auto-discovered)
-4. Customize core services by creating override files in `compose/override/` 
+3. Add beamline-specific services in `compose/` (services are auto-discovered)
