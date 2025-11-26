@@ -1,0 +1,7 @@
+services:
+  acq_qs:
+    volumes:
+      - ${SSTDIR}:/usr/local/src/nsls-ii-sst
+      - ${NBSDIR}:/usr/local/src/xraygui
+      - ${BEAMLINE_PODS_DIR}/config/ipython:/usr/local/share/ipython
+    command: pixi run qs-dev

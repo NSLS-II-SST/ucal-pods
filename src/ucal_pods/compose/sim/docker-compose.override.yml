@@ -1,0 +1,7 @@
+services:
+  nbs-sim:
+    volumes:
+      - ${NBSDIR}:/usr/local/src/xraygui
+      - ${BEAMLINE_PODS_DIR}/config/ipython:/usr/local/share/ipython
+    command: >
+      pixi run sim-dev

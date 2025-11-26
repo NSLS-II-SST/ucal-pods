@@ -1,0 +1,6 @@
+recursive-include src/ucal_pods/compose *
+recursive-include src/ucal_pods/config *
+recursive-include src/ucal_pods/images *
+recursive-exclude src/ucal_pods/config/ipython/profile_default/.pixi *
+include README.md
+
